@@ -1,0 +1,46 @@
+.card {
+  margin-top: calc(var(--podcast-image-size) / 2);
+  transition: box-shadow var(--transition-fast);
+}
+
+.card:hover,
+.card:focus-within {
+  box-shadow:
+    var(--shadow-card),
+    0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 var(--space-4) var(--space-4);
+  color: inherit;
+  text-align: center;
+}
+
+.link:hover {
+  color: inherit;
+  text-decoration: none;
+}
+
+.image {
+  width: var(--podcast-image-size);
+  height: var(--podcast-image-size);
+  margin-top: calc(var(--podcast-image-size) / -2);
+  margin-bottom: var(--space-3);
+  border-radius: var(--radius-round);
+  object-fit: cover;
+}
+
+.title {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-regular);
+  text-transform: uppercase;
+}
+
+.author {
+  margin-top: var(--space-1);
+  font-size: var(--font-size-xs);
+  color: var(--color-text-muted);
+}
