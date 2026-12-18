@@ -1,0 +1,9 @@
+.container {
+  padding: var(--space-8) 0;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: var(--space-4);
+  font-size: var(--font-size-xl);
+}
