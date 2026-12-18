@@ -7,7 +7,6 @@ const normalize = (value: string): string =>
     .toLowerCase()
     .trim()
 
-/** Filtra por título o autor, sin distinguir mayúsculas ni acentos. */
 export const filterPodcasts = (podcasts: readonly Podcast[], query: string): readonly Podcast[] => {
   const normalizedQuery = normalize(query)
   if (normalizedQuery === '') return podcasts

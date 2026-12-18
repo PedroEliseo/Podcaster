@@ -7,10 +7,7 @@ interface HtmlContentProps {
   readonly className?: string | undefined
 }
 
-/**
- * Algunas descripciones de iTunes traen HTML (se interpreta, saneado) y otras
- * texto plano con saltos de línea (se respetan con `white-space: pre-line`).
- */
+/** iTunes descriptions are either HTML or plain text with line breaks. */
 export function HtmlContent({ content, className = '' }: HtmlContentProps) {
   const html = useMemo(() => (containsHtml(content) ? sanitizeHtml(content) : null), [content])
 
@@ -21,7 +18,7 @@ export function HtmlContent({ content, className = '' }: HtmlContentProps) {
   return (
     <div
       className={`${styles.content} ${className}`}
-      // Contenido saneado con DOMPurify en `sanitizeHtml`.
+      // Sanitized with DOMPurify in `sanitizeHtml`.
       dangerouslySetInnerHTML={{ __html: html }}
     />
   )

@@ -6,7 +6,7 @@ interface AppProps {
   readonly services: Services
 }
 
-/** Independiente del router concreto: producción usa BrowserRouter y los tests MemoryRouter. */
+/** The router is provided by the caller: BrowserRouter in main.tsx, MemoryRouter in tests. */
 export function App({ services }: AppProps) {
   return (
     <AppProviders services={services}>

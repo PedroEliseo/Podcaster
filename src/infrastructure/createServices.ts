@@ -10,7 +10,6 @@ export interface Services {
   readonly podcastService: PodcastService
 }
 
-/** Composition root: único punto donde se ensamblan las implementaciones concretas. */
 export const createServices = (): Services => {
   const http = createFetchHttpClient({ corsProxyUrl: import.meta.env.VITE_CORS_PROXY_URL })
   const cache = new LocalStorageCache({ ttlMs: ONE_DAY_MS, namespace: 'podcaster' })

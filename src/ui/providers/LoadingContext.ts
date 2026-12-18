@@ -2,7 +2,7 @@ import { createContext, useContext, useEffect } from 'react'
 
 export interface LoadingContextValue {
   readonly isLoading: boolean
-  /** Registra una carga activa. Devuelve la función que la da por terminada. */
+  /** Registers an active load and returns the callback that ends it. */
   readonly startLoading: () => () => void
 }
 
@@ -14,7 +14,6 @@ export const useLoading = (): LoadingContextValue => {
   return context
 }
 
-/** Mantiene visible el indicador global mientras `active` sea `true`. */
 export const useTrackLoading = (active: boolean): void => {
   const { startLoading } = useLoading()
 

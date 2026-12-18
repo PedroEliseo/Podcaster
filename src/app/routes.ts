@@ -1,4 +1,3 @@
-/** Rutas limpias (History API, sin hash). Centralizadas para no repetir strings. */
 export const routes = {
   home: '/',
   podcast: (podcastId: string) => `/podcast/${podcastId}`,

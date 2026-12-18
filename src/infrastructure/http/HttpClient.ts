@@ -13,7 +13,7 @@ export class HttpError extends Error {
 }
 
 interface FetchHttpClientOptions {
-  /** Prefijo de proxy CORS (p. ej. allorigins). Si se omite, la petición es directa. */
+  /** CORS proxy prefix (e.g. allorigins). Requests go directly to the URL when omitted. */
   readonly corsProxyUrl?: string | undefined
   readonly fetchFn?: typeof fetch
 }

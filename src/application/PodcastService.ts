@@ -1,6 +1,5 @@
 import type { Podcast, PodcastDetail, PodcastRepository } from '@/domain'
 
-/** Casos de uso de la aplicación. La UI solo conoce esta interfaz. */
 export interface PodcastService {
   getTopPodcasts(): Promise<readonly Podcast[]>
   getPodcastDetail(podcastId: string): Promise<PodcastDetail>
@@ -9,10 +8,7 @@ export interface PodcastService {
 export const createPodcastService = (repository: PodcastRepository): PodcastService => ({
   getTopPodcasts: () => repository.getTopPodcasts(),
 
-  /**
-   * El servicio de lookup de iTunes no devuelve la descripción del podcast;
-   * solo está en el ranking (`summary`). Se combinan ambos orígenes, ambos cacheados.
-   */
+  // The lookup endpoint has no podcast description: it only exists in the top podcasts feed.
   async getPodcastDetail(podcastId) {
     const [topPodcasts, { podcast, episodes }] = await Promise.all([
       repository.getTopPodcasts(),

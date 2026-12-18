@@ -14,7 +14,6 @@ export const itunesUrls = {
     `${ITUNES_BASE_URL}/lookup?id=${encodeURIComponent(podcastId)}&media=podcast&entity=podcastEpisode&limit=${EPISODES_LIMIT}`,
 } as const
 
-/** Adaptador del puerto `PodcastRepository` contra la API pública de iTunes. */
 export const createItunesPodcastRepository = (http: HttpClient): PodcastRepository => ({
   async getTopPodcasts() {
     return toPodcasts(await http.getJson<TopPodcastsResponseDto>(itunesUrls.topPodcasts))

@@ -12,11 +12,6 @@ interface LocalStorageCacheOptions {
   readonly now?: () => number
 }
 
-/**
- * Caché persistente en `localStorage` con caducidad por entrada.
- * Sobrevive a recargas y cierres del navegador, que es lo que pide el enunciado
- * ("solo se vuelva a solicitar si ha pasado más de un día").
- */
 export class LocalStorageCache implements Cache {
   readonly #ttlMs: number
   readonly #namespace: string
@@ -54,7 +49,7 @@ export class LocalStorageCache implements Cache {
     try {
       this.#storage.setItem(this.#keyFor(key), serialized)
     } catch (error) {
-      // Cuota llena: se purgan entradas caducadas y se reintenta una vez.
+      // Storage quota exceeded: evict expired entries and retry once.
       this.#evictExpired()
       try {
         this.#storage.setItem(this.#keyFor(key), serialized)

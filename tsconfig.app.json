@@ -17,7 +17,7 @@
     "jsx": "react-jsx",
     "paths": { "@/*": ["./src/*"] },
 
-    /* Linting / tipado estricto */
+    /* Linting / strict typing */
     "strict": true,
     "noUncheckedIndexedAccess": true,
     "exactOptionalPropertyTypes": true,
