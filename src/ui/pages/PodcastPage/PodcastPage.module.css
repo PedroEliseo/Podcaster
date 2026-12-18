@@ -1,0 +1,8 @@
+.counter {
+  padding: var(--space-3) var(--space-4);
+}
+
+.counterTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-bold);
+}
