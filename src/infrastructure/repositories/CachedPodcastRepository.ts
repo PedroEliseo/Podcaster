@@ -6,11 +6,7 @@ export const cacheKeys = {
   podcast: (podcastId: string) => `podcast:${podcastId}`,
 } as const
 
-/**
- * Patrón Decorator: añade caché a cualquier `PodcastRepository` sin modificarlo (Open/Closed).
- * - Cache-aside con TTL persistido en `Cache` (localStorage).
- * - Deduplica peticiones en vuelo: si dos componentes piden lo mismo a la vez, solo sale una petición.
- */
+/** Decorator that adds a TTL cache to any repository and deduplicates in-flight requests. */
 export const createCachedPodcastRepository = (
   repository: PodcastRepository,
   cache: Cache,

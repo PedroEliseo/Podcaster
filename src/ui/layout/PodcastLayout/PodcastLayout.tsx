@@ -4,10 +4,7 @@ import { usePodcastDetail } from '../../hooks/usePodcastDetail'
 import { PodcastDetailContext } from '../../providers/PodcastDetailContext'
 import styles from './PodcastLayout.module.css'
 
-/**
- * Layout de las rutas `/podcast/:podcastId/*`. Carga el podcast una sola vez y
- * mantiene la barra lateral montada al navegar entre listado y episodio.
- */
+/** Loads the podcast once and keeps the sidebar mounted across its child routes. */
 export function PodcastLayout() {
   const { podcastId = '' } = useParams()
   const podcastDetail = usePodcastDetail(podcastId)

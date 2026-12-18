@@ -1,4 +1,4 @@
-/** DTOs: forma (parcial) de las respuestas de la API de iTunes. Solo se tipa lo que se usa. */
+/** Partial shape of the iTunes API responses: only the fields the app uses. */
 
 interface Label {
   readonly label: string

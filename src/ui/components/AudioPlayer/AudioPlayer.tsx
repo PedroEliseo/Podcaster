@@ -5,7 +5,6 @@ interface AudioPlayerProps {
   readonly title: string
 }
 
-/** Reproductor nativo HTML5, tal y como pide el enunciado. */
 export function AudioPlayer({ src, title }: AudioPlayerProps) {
   return (
     <audio className={styles.player} src={src} controls preload="none" aria-label={title}>

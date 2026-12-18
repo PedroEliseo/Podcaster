@@ -11,11 +11,9 @@ const toError = (error: unknown): Error =>
   error instanceof Error ? error : new Error(String(error))
 
 /**
- * Ejecuta `load` y expone su estado como unión discriminada.
- * `load` debe ser estable (useCallback): cuando cambia se vuelve a cargar.
- * El resultado se asocia a la función que lo produjo, de modo que nunca se
- * muestran datos de una petición anterior (p. ej. al cambiar de podcast) y
- * se descartan respuestas que llegan tarde (race conditions).
+ * `load` must be memoized: a new reference triggers a new request.
+ * Results are tied to the `load` that produced them, so stale data from a
+ * previous request is never shown and late responses are ignored.
  */
 export const useAsync = <T>(load: () => Promise<T>): AsyncState<T> => {
   const [result, setResult] = useState<{
@@ -33,7 +31,7 @@ export const useAsync = <T>(load: () => Promise<T>): AsyncState<T> => {
       (error: unknown) => {
         if (!active) return
         const normalized = toError(error)
-        // El enunciado pide mostrar los errores únicamente en consola (mensaje + traza).
+        // The spec only requires errors to be logged to the console.
         console.error(normalized)
         setResult({ source: load, state: { status: 'error', error: normalized } })
       },

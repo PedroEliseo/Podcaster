@@ -3,7 +3,7 @@ import { cleanup } from '@testing-library/react'
 import { afterEach, beforeEach, vi } from 'vitest'
 
 beforeEach(() => {
-  // jsdom no implementa scrollTo.
+  // jsdom does not implement scrollTo.
   vi.spyOn(window, 'scrollTo').mockImplementation(() => undefined)
 })
 

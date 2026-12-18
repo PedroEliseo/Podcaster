@@ -1,9 +1,9 @@
-## Descripción
+## Description
 
-<!-- Qué cambia y por qué -->
+<!-- What changes and why -->
 
 ## Checklist
 
-- [ ] `npm run validate` pasa en local
-- [ ] Se han añadido o actualizado tests
-- [ ] README actualizado si cambia la arquitectura o los scripts
+- [ ] `npm run validate` passes locally
+- [ ] Tests were added or updated
+- [ ] README updated if the architecture or scripts change

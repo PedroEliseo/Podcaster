@@ -8,8 +8,6 @@ import type {
   TopPodcastsResponseDto,
 } from './itunesTypes'
 
-/** Patrón Adapter/Mapper: traduce DTOs de iTunes a modelos de dominio. */
-
 const largestImage = (images: TopPodcastEntryDto['im:image']): string =>
   images.reduce<{ url: string; height: number }>(
     (largest, image) => {

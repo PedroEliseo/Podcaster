@@ -1,7 +1,6 @@
 import DOMPurify from 'dompurify'
 
-// Los enlaces de las descripciones apuntan a webs externas: se abren en otra pestaña
-// sin dar acceso a `window.opener` (evita tabnabbing).
+// Description links point to external sites: open them in a new tab without exposing `window.opener`.
 DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   if (node instanceof HTMLAnchorElement) {
     node.setAttribute('target', '_blank')
@@ -9,7 +8,6 @@ DOMPurify.addHook('afterSanitizeAttributes', (node) => {
   }
 })
 
-/** Sanea HTML de terceros (iTunes) antes de interpretarlo: elimina scripts, handlers, etc. */
 export const sanitizeHtml = (html: string): string =>
   DOMPurify.sanitize(html, { USE_PROFILES: { html: true }, ADD_ATTR: ['target'] })
 

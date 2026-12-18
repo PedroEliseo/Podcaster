@@ -1,7 +1,7 @@
 /// <reference types="vite/client" />
 
 interface ImportMetaEnv {
-  /** Prefijo opcional de un proxy CORS, p. ej. `https://api.allorigins.win/raw?url=` */
+  /** Optional CORS proxy prefix, e.g. `https://api.allorigins.win/raw?url=` */
   readonly VITE_CORS_PROXY_URL?: string
 }
 

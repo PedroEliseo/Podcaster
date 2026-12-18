@@ -16,7 +16,6 @@ export const createFakePodcastService = (
   ...overrides,
 })
 
-/** Renderiza la app completa (providers + rutas) en una URL concreta con servicios falsos. */
 export const renderApp = (route = '/', podcastService = createFakePodcastService()) => ({
   user: userEvent.setup(),
   podcastService,

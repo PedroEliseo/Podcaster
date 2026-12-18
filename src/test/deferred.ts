@@ -1,4 +1,3 @@
-/** Promesa controlable desde el test para inspeccionar estados de carga intermedios. */
 export const deferred = <T>() => {
   let resolve!: (value: T) => void
   let reject!: (reason: unknown) => void
