@@ -1,0 +1,36 @@
+.wrapper {
+  padding: var(--space-4);
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-sm);
+}
+
+.table th,
+.table td {
+  padding: var(--space-2);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  border-bottom: 2px solid var(--color-border);
+  font-weight: var(--font-weight-bold);
+}
+
+.table td {
+  border-top: 1px solid var(--color-border);
+}
+
+.table tbody tr:nth-child(odd) {
+  background-color: var(--color-row-stripe);
+}
+
+.table .narrow {
+  width: 1%;
+  white-space: nowrap;
+  text-align: center;
+}
