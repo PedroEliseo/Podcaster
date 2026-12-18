@@ -348,6 +348,7 @@ Los tests de UI usan consultas por rol y texto accesible (como lo percibe un usu
 | `v0.4.0` | Detalle de podcast                                       |
 | `v0.5.0` | Detalle de episodio                                      |
 | `v1.0.0` | Documentación y configuración de despliegue              |
+| `v1.0.1` | Comentarios en inglés, solo donde aportan contexto       |
 
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`): en cada push y PR ejecuta typecheck, lint, formato, tests con cobertura y build.
 - **Plantilla de PR** en `.github/pull_request_template.md`.
