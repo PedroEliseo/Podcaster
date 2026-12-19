@@ -1,4 +1,5 @@
 import type { Podcast } from '@/domain'
+import { Card } from '../../components/Card/Card'
 import { PodcastList } from '../../components/PodcastList/PodcastList'
 import { SearchInput } from '../../components/SearchInput/SearchInput'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -16,22 +17,25 @@ export function HomePage() {
 
   return (
     <section aria-labelledby="home-title">
-      <h1 id="home-title" className="visually-hidden">
-        Top music podcasts
-      </h1>
-      <div className={styles.toolbar}>
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          placeholder="Filter podcasts..."
-          label="Filter podcasts by title or author"
-        />
-        {topPodcasts.status === 'success' && (
-          <output aria-live="polite" className={styles.count}>
-            Showing {filteredPodcasts.length} of {podcasts.length} podcasts
-          </output>
-        )}
-      </div>
+      <Card className={styles.panel}>
+        <h1 id="home-title" className={styles.title}>
+          Top music podcasts
+        </h1>
+        <p className={styles.subtitle}>The 100 most popular music podcasts on Apple Podcasts.</p>
+        <div className={styles.toolbar}>
+          <SearchInput
+            value={query}
+            onChange={setQuery}
+            placeholder="Filter by title or author..."
+            label="Filter podcasts by title or author"
+          />
+          {topPodcasts.status === 'success' && (
+            <output aria-live="polite" className={styles.count}>
+              Showing {filteredPodcasts.length} of {podcasts.length} podcasts
+            </output>
+          )}
+        </div>
+      </Card>
       {topPodcasts.status === 'success' && <PodcastList podcasts={filteredPodcasts} />}
     </section>
   )
