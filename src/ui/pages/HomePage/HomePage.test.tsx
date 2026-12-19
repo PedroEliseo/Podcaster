@@ -28,7 +28,7 @@ describe('HomePage', () => {
     expect(await screen.findByText('All Songs Considered')).toBeInTheDocument()
     expect(screen.getByText('Author: NPR')).toBeInTheDocument()
     expect(screen.getAllByRole('article')).toHaveLength(3)
-    expect(screen.getByLabelText('3 podcasts')).toHaveTextContent('3')
+    expect(screen.getByText('Showing 3 of 3 podcasts')).toBeInTheDocument()
   })
 
   it('filters by title and author while typing', async () => {
@@ -42,7 +42,7 @@ describe('HomePage', () => {
     await user.clear(input)
     await user.type(input, 'tiesto')
     expect(cardTitles()).toEqual(['Clublife'])
-    expect(screen.getByLabelText('1 podcasts')).toHaveTextContent('1')
+    expect(screen.getByText('Showing 1 of 3 podcasts')).toBeInTheDocument()
   })
 
   it('shows an empty message when no podcast matches', async () => {

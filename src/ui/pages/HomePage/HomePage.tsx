@@ -1,5 +1,4 @@
 import type { Podcast } from '@/domain'
-import { Badge } from '../../components/Badge/Badge'
 import { PodcastList } from '../../components/PodcastList/PodcastList'
 import { SearchInput } from '../../components/SearchInput/SearchInput'
 import { useDocumentTitle } from '../../hooks/useDocumentTitle'
@@ -21,13 +20,17 @@ export function HomePage() {
         Top music podcasts
       </h1>
       <div className={styles.toolbar}>
-        <Badge label={`${filteredPodcasts.length} podcasts`}>{filteredPodcasts.length}</Badge>
         <SearchInput
           value={query}
           onChange={setQuery}
           placeholder="Filter podcasts..."
           label="Filter podcasts by title or author"
         />
+        {topPodcasts.status === 'success' && (
+          <output aria-live="polite" className={styles.count}>
+            Showing {filteredPodcasts.length} of {podcasts.length} podcasts
+          </output>
+        )}
       </div>
       {topPodcasts.status === 'success' && <PodcastList podcasts={filteredPodcasts} />}
     </section>
