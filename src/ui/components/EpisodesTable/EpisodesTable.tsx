@@ -2,7 +2,6 @@ import { Link } from 'react-router'
 import { routes } from '@/app/routes'
 import type { Episode } from '@/domain'
 import { formatDate, formatDuration } from '../../utils/formatters'
-import { Card } from '../Card/Card'
 import styles from './EpisodesTable.module.css'
 
 interface EpisodesTableProps {
@@ -12,7 +11,7 @@ interface EpisodesTableProps {
 
 export function EpisodesTable({ podcastId, episodes }: EpisodesTableProps) {
   return (
-    <Card className={styles.wrapper}>
+    <div className={styles.wrapper}>
       <table className={styles.table}>
         <thead>
           <tr>
@@ -37,6 +36,6 @@ export function EpisodesTable({ podcastId, episodes }: EpisodesTableProps) {
           ))}
         </tbody>
       </table>
-    </Card>
+    </div>
   )
 }
