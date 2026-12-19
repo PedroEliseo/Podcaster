@@ -193,7 +193,7 @@ Todos los componentes son propios y cada uno vive en su carpeta junto a su CSS M
 | `PodcastSidebar`   | Imagen, título, autor (todos enlazan al podcast) y descripción.                                     | Reutilizada por las vistas de podcast y episodio.                                                                                     |
 | `EpisodesTable`    | Tabla con título (enlace), fecha y duración.                                                        | Presentacional; formateo delegado a `utils/formatters`.                                                                               |
 | `HtmlContent`      | Renderiza HTML saneado o texto plano respetando saltos de línea.                                    | Aísla el único `dangerouslySetInnerHTML` de la app.                                                                                   |
-| `AudioPlayer`      | `<audio controls>` nativo HTML5.                                                                    | Punto único si en el futuro se quiere un reproductor propio.                                                                          |
+| `AudioPlayer`      | `<audio controls>` nativo HTML5 con aviso "Loading audio…" mientras se carga el audio.              | Punto único si en el futuro se quiere un reproductor propio.                                                                          |
 
 ---
 
@@ -220,6 +220,7 @@ El estado del servidor **no se duplica** en un store global: la fuente de verdad
 | `useTrackLoading(active)`                                    | Mantiene visible el indicador global mientras `active` sea `true`.                                                                                                                                                  |
 | `useServices()`, `useLoading()`, `usePodcastDetailContext()` | Acceso tipado a los contextos; lanzan un error claro si se usan fuera de su provider.                                                                                                                               |
 | `useDocumentTitle(title)`                                    | Título de la pestaña por vista.                                                                                                                                                                                     |
+| `useAudioLoading()`                                          | Escucha los eventos nativos del `<audio>` (`play`, `waiting`, `playing`, `pause`, `error`) para avisar mientras el audio se descarga. Es independiente del indicador global, que solo refleja navegaciones.         |
 | `useScrollToTopOnNavigation()`                               | Vuelve arriba al cambiar de ruta (en una SPA no ocurre solo).                                                                                                                                                       |
 
 ---

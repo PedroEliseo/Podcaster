@@ -26,7 +26,7 @@ export function EpisodePage() {
       <h1 className={styles.title}>{episode.title}</h1>
       <HtmlContent className={styles.description} content={episode.description} />
       <hr className={styles.divider} />
-      <AudioPlayer src={episode.audioUrl} title={episode.title} />
+      <AudioPlayer key={episode.id} src={episode.audioUrl} title={episode.title} />
     </Card>
   )
 }
