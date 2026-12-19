@@ -270,7 +270,7 @@ Si los datos ya están en caché, la transición es prácticamente instantánea 
 - **CSS Modules**: clases con ámbito local por componente, sin colisiones y sin coste en runtime.
 - **Variables CSS** (`ui/styles/variables.css`) como design tokens: colores, tipografía, escala de espaciado de 4 px, radios, sombras y tamaños de layout.
 - **Responsive**: grid de podcasts con `repeat(auto-fill, minmax(220px, 1fr))` (de 1 a 4 columnas según el ancho), y la vista de detalle pasa de dos columnas a una por debajo de 768 px.
-- **Accesibilidad**: HTML semántico (`header`, `main`, `aside`, `article`, `table` con `scope`), `label` en el buscador, foco visible, `aria-live` en el indicador y respeto a `prefers-reduced-motion`.
+- **Accesibilidad**: HTML semántico (`header`, `main`, `aside`, `article`, `table` con `scope`), `label` en el buscador, foco visible, `aria-live` en el indicador, el contador de resultados y la carga del audio, y respeto a `prefers-reduced-motion`. Auditado con axe-core (reglas WCAG 2.1 A/AA) en las cuatro vistas con **0 incidencias**: contraste de texto ≥ 4.5:1, borde del buscador ≥ 3:1, sin scroll horizontal a 320 px (la tabla de episodios hace scroll dentro de su tarjeta) y `lang="en"` acorde al idioma de la interfaz.
 
 ---
 
