@@ -34,6 +34,13 @@
   font-style: italic;
 }
 
+.episodes {
+  margin-top: var(--space-2);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-text-muted);
+}
+
 .descriptionTitle {
   margin: 0;
   font-size: var(--font-size-sm);

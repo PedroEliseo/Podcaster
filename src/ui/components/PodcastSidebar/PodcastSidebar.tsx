@@ -23,6 +23,7 @@ export function PodcastSidebar({ podcast }: PodcastSidebarProps) {
         <p className={styles.author}>
           <Link to={podcastUrl}>by {podcast.author}</Link>
         </p>
+        <p className={styles.episodes}>Episodes: {podcast.episodes.length}</p>
       </div>
       {podcast.description && (
         <div className={styles.section}>

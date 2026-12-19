@@ -32,7 +32,7 @@ describe('PodcastPage', () => {
   it('requests the podcast from the url', async () => {
     const { podcastService } = renderPodcastPage()
 
-    await screen.findByText('Episodes: 2')
+    await screen.findByRole('heading', { level: 1, name: 'Song Exploder' })
     expect(podcastService.getPodcastDetail).toHaveBeenCalledWith('42')
   })
 
@@ -49,9 +49,24 @@ describe('PodcastPage', () => {
     }
   })
 
+  it('shows the episode count in the sidebar', async () => {
+    renderPodcastPage()
+    const sidebar = await screen.findByRole('complementary', { name: 'Podcast information' })
+
+    expect(within(sidebar).getByText('Episodes: 2')).toBeInTheDocument()
+  })
+
+  it('shows the podcast title as the heading of the episode list', async () => {
+    renderPodcastPage()
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Song Exploder' }),
+    ).toBeInTheDocument()
+  })
+
   it('lists the episodes with title, date and duration', async () => {
     renderPodcastPage()
-    await screen.findByText('Episodes: 2')
+    await screen.findByRole('table')
 
     const firstRow = screen.getAllByRole('row')[1]
     expect(firstRow).toBeDefined()
