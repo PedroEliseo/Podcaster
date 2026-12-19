@@ -8,10 +8,12 @@ export function Header() {
 
   return (
     <header className={styles.header}>
-      <Link to="/" className={styles.title}>
-        Podcaster
-      </Link>
-      <LoadingIndicator visible={isLoading} />
+      <div className={styles.inner}>
+        <Link to="/" className={styles.title}>
+          Podcaster
+        </Link>
+        <LoadingIndicator visible={isLoading} />
+      </div>
     </header>
   )
 }

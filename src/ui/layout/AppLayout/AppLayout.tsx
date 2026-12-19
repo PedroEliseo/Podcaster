@@ -7,11 +7,11 @@ export function AppLayout() {
   useScrollToTopOnNavigation()
 
   return (
-    <div className={styles.container}>
+    <>
       <Header />
-      <main>
+      <main className={styles.container}>
         <Outlet />
       </main>
-    </div>
+    </>
   )
 }
