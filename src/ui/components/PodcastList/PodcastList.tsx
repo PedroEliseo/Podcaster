@@ -14,7 +14,7 @@ export function PodcastList({ podcasts }: PodcastListProps) {
   return (
     <ul className={styles.grid}>
       {podcasts.map((podcast) => (
-        <li key={podcast.id}>
+        <li key={podcast.id} className={styles.item}>
           <PodcastCard podcast={podcast} />
         </li>
       ))}
