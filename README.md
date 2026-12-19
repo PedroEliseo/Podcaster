@@ -221,6 +221,7 @@ El estado del servidor **no se duplica** en un store global: la fuente de verdad
 | `useServices()`, `useLoading()`, `usePodcastDetailContext()` | Acceso tipado a los contextos; lanzan un error claro si se usan fuera de su provider.                                                                                                                               |
 | `useDocumentTitle(title)`                                    | Título de la pestaña por vista.                                                                                                                                                                                     |
 | `useAudioLoading()`                                          | Escucha los eventos nativos del `<audio>` (`play`, `waiting`, `playing`, `pause`, `error`) para avisar mientras el audio se descarga. Es independiente del indicador global, que solo refleja navegaciones.         |
+| `useNavigationIndicator()`                                   | Muestra el indicador de la cabecera en cada cambio de ruta durante al menos 300 ms.                                                                                                                                 |
 | `useScrollToTopOnNavigation()`                               | Vuelve arriba al cambiar de ruta (en una SPA no ocurre solo).                                                                                                                                                       |
 
 ---
@@ -260,7 +261,7 @@ UI → PodcastService → CachedPodcastRepository ──hit──▶ LocalStorag
 
 `LoadingContext` mantiene un **contador** de cargas activas (soporta varias cargas concurrentes). Los hooks de datos llaman a `useTrackLoading(status === 'loading')`, y el `Header` muestra el punto animado arriba a la derecha mientras el contador sea mayor que 0. Cuando la nueva vista termina de cargar sus datos, el indicador desaparece.
 
-Si los datos ya están en caché, la transición es prácticamente instantánea y el indicador apenas se ve, que es el comportamiento esperado.
+Además, `useNavigationIndicator` (en `AppLayout`) registra una carga en **cada cambio de ruta** y la mantiene un mínimo de 300 ms. Así el indicador aparece en toda navegación en cliente, como pide el enunciado, incluso cuando la nueva vista no necesita pedir nada (por ejemplo, de un podcast a uno de sus episodios, o con los datos ya en caché). Sin ese mínimo, una navegación instantánea solo lo mostraría durante un fotograma. La vista nueva se pinta de inmediato: lo único que dura 300 ms es el punto. Como ambos mecanismos comparten el contador, el indicador desaparece cuando han terminado los dos.
 
 ---
 
@@ -276,7 +277,7 @@ Si los datos ya están en caché, la transición es prácticamente instantánea 
 
 ## Testing
 
-**54 tests** en 13 ficheros, cobertura ~88 % de líneas (`npm run test:coverage`).
+**65 tests** en 14 ficheros, cobertura ~90 % de líneas (`npm run test:coverage`).
 
 | Capa             | Qué se testea                                                                                                                                                                                                                               |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -335,15 +336,16 @@ Los tests de UI usan consultas por rol y texto accesible (como lo percibe un usu
 - **Pre-commit**: **lint-staged** ejecuta Oxlint y Prettier sobre los ficheros modificados.
 - **Tags** por hito:
 
-| Tag      | Hito                                                     |
-| -------- | -------------------------------------------------------- |
-| `v0.1.0` | Configuración del proyecto y tooling                     |
-| `v0.2.0` | Capas de dominio, aplicación e infraestructura (+ caché) |
-| `v0.3.0` | Vista principal                                          |
-| `v0.4.0` | Detalle de podcast                                       |
-| `v0.5.0` | Detalle de episodio                                      |
-| `v1.0.0` | Documentación y configuración de despliegue              |
-| `v1.0.1` | Comentarios en inglés, solo donde aportan contexto       |
+| Tag      | Hito                                                                    |
+| -------- | ----------------------------------------------------------------------- |
+| `v0.1.0` | Configuración del proyecto y tooling                                    |
+| `v0.2.0` | Capas de dominio, aplicación e infraestructura (+ caché)                |
+| `v0.3.0` | Vista principal                                                         |
+| `v0.4.0` | Detalle de podcast                                                      |
+| `v0.5.0` | Detalle de episodio                                                     |
+| `v1.0.0` | Documentación y configuración de despliegue                             |
+| `v1.0.1` | Comentarios en inglés, solo donde aportan contexto                      |
+| `v1.1.0` | Mejoras de UI, accesibilidad WCAG 2.1 AA e indicador en toda navegación |
 
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`): en cada push y PR ejecuta typecheck, lint, formato, tests con cobertura y build.
 - **Plantilla de PR** en `.github/pull_request_template.md`.
@@ -355,7 +357,14 @@ Los tests de UI usan consultas por rol y texto accesible (como lo percibe un usu
 - **SPA con Vite en lugar de SSR/Next.js.** El enunciado describe una SPA cuya caché debe vivir **en cliente**. Con SSR los datos se pedirían en el servidor en cada navegación, la caché de 24 h en cliente perdería sentido y la separación "modo development / production" la gestionaría el framework internamente. Se priorizó cumplir el enunciado al pie de la letra con una solución simple y fácil de razonar.
 - **Llamada directa a iTunes con proxy opcional.** Hoy los endpoints de iTunes devuelven `Access-Control-Allow-Origin: *`, mientras que `allorigins.win` respondía con errores (HTTP 522) durante el desarrollo. Se llama directamente por defecto, y el proxy es configurable con `VITE_CORS_PROXY_URL` sin tocar código.
 - **Descripción del podcast desde el ranking.** El endpoint de _lookup_ no devuelve la descripción; solo está en el top 100 (`summary`). `PodcastService` combina ambas fuentes (las dos cacheadas). Si se entra directamente a un podcast que no está en el top, la barra lateral se muestra sin descripción.
-- **"Episodes: N".** Se usa el endpoint indicado en el enunciado (`limit=20`), por lo que N es el número de episodios listados, coherente con la tabla que se muestra debajo. Se muestra en la barra lateral junto a los datos del podcast, y la tabla lleva el título del podcast como encabezado. Es una desviación consciente del mockup (que lo sitúa encima de la tabla): el número es un dato del podcast, igual que el autor, y el título grande da contexto a la tabla.
+- **"Episodes: N".** Se usa el endpoint indicado en el enunciado (`limit=20`), por lo que N es el número de episodios listados, coherente con la tabla. Se muestra en la barra lateral junto a los datos del podcast, y la tabla lleva el título del podcast como encabezado. Es una desviación consciente del mockup (que lo sitúa encima de la tabla): el número es un dato del podcast, igual que el autor, y el título grande da contexto a la tabla.
+- **Mejoras visuales respecto al mockup.** La estructura, las vistas y la funcionalidad siguen el diseño propuesto; estos cambios son conscientes:
+  - **Fondo gris claro** en la página para que las tarjetas blancas tengan contraste (en el mockup todo es blanco).
+  - **Panel del filtro con título y subtítulo** ("Top music podcasts"), para que el buscador tenga contexto en lugar de flotar sobre el grid.
+  - **"Showing X of Y podcasts" en lugar de la insignia azul con el número**: explica qué significa la cifra y se anuncia a lectores de pantalla al filtrar.
+  - **Enlaces "Back to podcasts" / "Back to podcast"** con flecha: permiten volver sin el botón del navegador y funcionan también al entrar directamente por URL (enlazan a una ruta fija, no al historial).
+  - **Tarjetas de podcast de la misma altura**, con título y autor limitados a dos líneas, para que el grid quede regular.
+  - **Colores ajustados a WCAG 2.1 AA** (contraste de texto y del borde del buscador).
 - **Filtro en estado local.** Probé a guardar el filtro en la URL (`?q=`), pero las actualizaciones de la URL son asíncronas en el router y un input controlado por ellas perdía pulsaciones al escribir rápido. El estado local garantiza un filtrado inmediato y fiable.
 - **HTML de episodios saneado.** Se interpreta (como pide el enunciado) pero pasando por DOMPurify; los enlaces se abren en otra pestaña con `rel="noopener noreferrer"`.
 - **Oxlint en vez de ESLint.** Es el linter por defecto de la plantilla actual de Vite, es órdenes de magnitud más rápido y no depende de la API de TypeScript (este proyecto usa TypeScript 7).
