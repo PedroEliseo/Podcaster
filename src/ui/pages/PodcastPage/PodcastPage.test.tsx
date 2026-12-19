@@ -72,6 +72,17 @@ describe('PodcastPage', () => {
     )
   })
 
+  it('shows a back link that returns to the podcast list', async () => {
+    const { user } = renderPodcastPage()
+
+    const backLink = await screen.findByRole('link', { name: 'Back to podcasts' })
+    expect(backLink).toHaveAttribute('href', '/')
+
+    await user.click(backLink)
+
+    expect(await screen.findByPlaceholderText('Filter podcasts...')).toBeInTheDocument()
+  })
+
   it('logs the error to the console when the podcast fails to load', async () => {
     const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined)
     const error = new Error('Network down')
