@@ -95,7 +95,7 @@ describe('PodcastPage', () => {
 
     await user.click(backLink)
 
-    expect(await screen.findByPlaceholderText('Filter podcasts...')).toBeInTheDocument()
+    expect(await screen.findByRole('searchbox', { name: /filter podcasts/i })).toBeInTheDocument()
   })
 
   it('logs the error to the console when the podcast fails to load', async () => {
