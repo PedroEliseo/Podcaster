@@ -1,4 +1,7 @@
 .card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   margin-top: calc(var(--podcast-image-size) / 2);
   transition: box-shadow var(--transition-fast);
 }
@@ -12,6 +15,7 @@
 
 .link {
   display: flex;
+  flex: 1;
   flex-direction: column;
   align-items: center;
   padding: 0 var(--space-4) var(--space-4);
@@ -44,4 +48,14 @@
   margin-top: var(--space-1);
   font-size: var(--font-size-xs);
   color: var(--color-text-muted);
+}
+
+/* Long titles or authors would otherwise stretch every row of the grid. */
+.title,
+.author {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
 }
