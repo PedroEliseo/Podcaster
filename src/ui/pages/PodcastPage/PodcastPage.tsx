@@ -9,11 +9,9 @@ export function PodcastPage() {
   useDocumentTitle(podcast.title)
 
   return (
-    <>
-      <Card className={styles.counter}>
-        <h1 className={styles.counterTitle}>Episodes: {podcast.episodes.length}</h1>
-      </Card>
+    <Card as="section" className={styles.episodes}>
+      <h1 className={styles.title}>Episodes: {podcast.episodes.length}</h1>
       <EpisodesTable podcastId={podcast.id} episodes={podcast.episodes} />
-    </>
+    </Card>
   )
 }
