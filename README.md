@@ -53,13 +53,10 @@ Ver [Decisiones y trade-offs](#decisiones-y-trade-offs) para el motivo.
 
 El enunciado pide un modo _development_ con assets sin minimizar y otro _production_ con assets concatenados y minimizados.
 
-| Modo                   | Comando                                     | Resultado                                                                            |
-| ---------------------- | ------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Development (servidor) | `npm run dev`                               | Servidor Vite con HMR. Sirve los módulos ES **sin minimizar** y sin empaquetar.      |
-| Development (build)    | `npm run build:dev` + `npm run preview:dev` | Bundle en `dist-dev/` **concatenado, sin minimizar** y con sourcemaps (~811 kB JS).  |
-| Production             | `npm run build` + `npm run preview`         | Bundle en `dist/` **concatenado y minimizado** (JS y CSS), ~300 kB JS / ~98 kB gzip. |
-
-La diferencia se controla en `vite.config.ts` en función del `mode` (`build.minify`, `build.cssMinify`, `build.sourcemap`).
+| Modo        | Comando                             | Resultado                                                                            |
+| ----------- | ----------------------------------- | ------------------------------------------------------------------------------------ |
+| Development | `npm run dev`                       | Servidor Vite con HMR. Sirve los módulos ES **sin minimizar** y sin empaquetar.      |
+| Production  | `npm run build` + `npm run preview` | Bundle en `dist/` **concatenado y minimizado** (JS y CSS), ~300 kB JS / ~98 kB gzip. |
 
 > `npm run preview` sirve `dist/` en http://localhost:4173 con fallback a `index.html`, por lo que las URLs limpias funcionan también al recargar.
 
@@ -71,9 +68,7 @@ La diferencia se controla en `vite.config.ts` en función del `mode` (`build.min
 | ----------------------- | ---------------------------------------------------------------- |
 | `npm run dev`           | Servidor de desarrollo.                                          |
 | `npm run build`         | Type-check + build de producción (minimizado) en `dist/`.        |
-| `npm run build:dev`     | Type-check + build de desarrollo (sin minimizar) en `dist-dev/`. |
 | `npm run preview`       | Sirve el build de producción.                                    |
-| `npm run preview:dev`   | Sirve el build de desarrollo.                                    |
 | `npm run typecheck`     | Comprobación de tipos (`tsc -b`).                                |
 | `npm run lint`          | Oxlint; **falla con cualquier warning** (`--deny-warnings`).     |
 | `npm run format`        | Formatea con Prettier.                                           |
