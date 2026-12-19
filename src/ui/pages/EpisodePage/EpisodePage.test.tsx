@@ -62,6 +62,13 @@ describe('EpisodePage', () => {
     )
   })
 
+  it('does not show the back to podcasts link', async () => {
+    renderEpisode('7')
+    await screen.findByRole('article')
+
+    expect(screen.queryByRole('link', { name: 'Back to podcasts' })).not.toBeInTheDocument()
+  })
+
   it('renders plain text descriptions as text', async () => {
     renderEpisode('8')
 
