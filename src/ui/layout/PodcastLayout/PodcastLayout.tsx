@@ -20,7 +20,11 @@ export function PodcastLayout() {
 
   return (
     <PodcastDetailContext value={podcast}>
-      {!episodeId && <BackLink to={routes.home}>Back to podcasts</BackLink>}
+      {episodeId ? (
+        <BackLink to={routes.podcast(podcast.id)}>Back to podcast</BackLink>
+      ) : (
+        <BackLink to={routes.home}>Back to podcasts</BackLink>
+      )}
       <div className={styles.layout}>
         <PodcastSidebar podcast={podcast} />
         <div className={styles.content}>
