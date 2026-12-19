@@ -62,11 +62,16 @@ describe('EpisodePage', () => {
     )
   })
 
-  it('does not show the back to podcasts link', async () => {
-    renderEpisode('7')
-    await screen.findByRole('article')
+  it('shows a back link that returns to the podcast detail', async () => {
+    const { user } = renderEpisode('7')
 
+    const backLink = await screen.findByRole('link', { name: 'Back to podcast' })
+    expect(backLink).toHaveAttribute('href', '/podcast/42')
     expect(screen.queryByRole('link', { name: 'Back to podcasts' })).not.toBeInTheDocument()
+
+    await user.click(backLink)
+
+    expect(await screen.findByRole('table')).toBeInTheDocument()
   })
 
   it('renders plain text descriptions as text', async () => {
