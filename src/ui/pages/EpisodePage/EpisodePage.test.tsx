@@ -87,6 +87,8 @@ describe('EpisodePage', () => {
 
     await user.click(within(sidebar).getByRole('link', { name: 'by Hrishikesh Hirway' }))
 
-    expect(await screen.findByText('Episodes: 2')).toBeInTheDocument()
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Song Exploder' }),
+    ).toBeInTheDocument()
   })
 })

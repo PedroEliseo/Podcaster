@@ -10,7 +10,7 @@ export function PodcastPage() {
 
   return (
     <Card as="section" className={styles.episodes}>
-      <h1 className={styles.title}>Episodes: {podcast.episodes.length}</h1>
+      <h1 className={styles.title}>{podcast.title}</h1>
       <EpisodesTable podcastId={podcast.id} episodes={podcast.episodes} />
     </Card>
   )
