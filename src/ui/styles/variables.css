@@ -1,14 +1,14 @@
 :root {
-  --color-primary: #3a7bb8;
-  --color-primary-strong: #2a6496;
+  --color-primary: #2e6aa3;
+  --color-primary-strong: #234f7a;
   --color-text: #333;
-  --color-text-muted: #777;
+  --color-text-muted: #666;
   --color-border: #e5e5e5;
-  --color-border-input: #ccc;
+  --color-border-input: #8c8c8c;
   --color-surface: #fff;
   --color-background: #f3f5f8;
   --color-row-stripe: #f9f9f9;
-  --color-focus-ring: rgba(58, 123, 184, 0.35);
+  --color-focus-ring: rgba(46, 106, 163, 0.35);
 
   --font-family-base: 'Helvetica Neue', Helvetica, Arial, sans-serif;
   --font-size-xs: 0.75rem;
