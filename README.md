@@ -24,9 +24,8 @@ Mini-aplicación (SPA) para descubrir y escuchar los **100 podcasts musicales m�
 12. [Testing](#testing)
 13. [Calidad de código](#calidad-de-código)
 14. [Flujo de trabajo Git](#flujo-de-trabajo-git)
-15. [Despliegue](#despliegue)
-16. [Decisiones y trade-offs](#decisiones-y-trade-offs)
-17. [Posibles mejoras](#posibles-mejoras)
+15. [Decisiones y trade-offs](#decisiones-y-trade-offs)
+16. [Posibles mejoras](#posibles-mejoras)
 
 ---
 
@@ -347,15 +346,6 @@ Los tests de UI usan consultas por rol y texto accesible (como lo percibe un usu
 
 - **CI** (GitHub Actions, `.github/workflows/ci.yml`): en cada push y PR ejecuta typecheck, lint, formato, tests con cobertura y build.
 - **Plantilla de PR** en `.github/pull_request_template.md`.
-
----
-
-## Despliegue
-
-Al ser una SPA con URLs limpias, el servidor debe devolver `index.html` para cualquier ruta. Ya está configurado para:
-
-- **Vercel** (`vercel.json`): importar el repositorio; build `npm run build`, salida `dist`.
-- **Netlify** (`netlify.toml`): importar el repositorio; mismo build y redirección `/* → /index.html`.
 
 ---
 
